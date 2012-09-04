@@ -18,12 +18,10 @@ This is the most basic javascript needed to use the Visual Editor.
 		});
 ```
 
-Most of this is essential boilerplate code needed for RequireJS, the interesting bit is this:
+Most of this is boilerplate needed for RequireJS, the interesting line is this:
 
 ```javascript
-			require(['src/VisualEditor'], function (CSLEDIT_VisualEditor) {
-				var cslEditor = new CSLEDIT_VisualEditor('#visualEditorContainer', { /* options go here */ });
-			});
+	var cslEditor = new CSLEDIT_VisualEditor('#visualEditorContainer', { /* options go here */ });
 ```
 
 This instantiates a `CSLEDIT_VisualEditor`, the arguments are:

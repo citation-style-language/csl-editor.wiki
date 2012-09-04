@@ -141,7 +141,7 @@ require(['src/dataInstance'], function (CSLEDIT_data) {
 	var textNodesInMacro = CSLEDIT_data.getNodesFromPath("style/macro/text");
 
 	$.each(textNodesInMacro, function (i, node) {
-		console.log("text node " + i + " has cslId: " + node.cslId;
+		console.log("text node " + i + " has cslId: " + node.cslId);
 	});
 });
 ```

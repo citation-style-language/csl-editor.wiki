@@ -1,6 +1,6 @@
 _Please help by reporting errors and contributing improvements to this wiki._
 
-# CSL Editor Library Tutorial
+# Developer guide for the CSL Editor Library
 
 Follow instructions in the [reference implementation README.md](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/README.md) to get the reference implementation up and running before continuing.
 

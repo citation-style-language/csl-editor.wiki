@@ -5,21 +5,13 @@ Some tips to help find your way around the code.
 ## cslEditorLib Directory structure
 
 - `content/` Just the `newStyle.csl` template at present.
-
 - `css/` The .css style files.
-
 - `docs/` A submodule containing this wiki documentation.
-
 - `exampleCitationsGenerator/` A [node.js](http://nodejs.org/) script for generating example citations using all the styles in the csl-styles repository.
-
 - `external/` All external dependencies go here.
-
 - `generated/` All files generated from `configure.sh`, including the CSL schema in `.rng` format and example formatted citations in every style.
-
 - `html/` Html content (all retreived using AJAX calls at present).
-
 - `pages/` To open in your browser. Example bare-bones versions of the four pages, a settings page, and test pages.
-
 - `src/` The javascript source files.
 
 ## RequireJS and jQuery

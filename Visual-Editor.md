@@ -43,26 +43,27 @@ Here's an example containing the complete list of options for the Visual Editor.
 
 ```javascript
 	var cslEditor = new CSLEDIT.VisualEditor("#visualEditorContainer", {
-		// The name of the load style menu item
+		// The name and function of the load style menu item
 		loadCSLName : "Load Style from Ref Manager",
-
-		// Your function to load a CSL file into the editor
 		loadCSLFunc : function () {
 			alert("Loading a blank CSL style");
 			cslEditor.setCslCode("<style><info /><citation><layout /></citation><bibliography><layout /></bibliography></style>");
 		},
 
-		// The name of the save/export style menu item
+		// The name and function of the save/export style menu item
 		saveCSLName : "Save Style to Ref Manager",
-
-		// Your function to save/export a style out of the editor
 		saveCSLFunc : function (cslCode) {
 			alert("Save function not implemented");
 		},
 
-		onChange : function () {
-			// this is called after every style edit.
+		// Name and function of the load from URL menu item
+		loadStyleFromUrlName : "Load Style From URL",
+		loadStyleFromUrlFunc : function () {
+			alert("Load from URL not implemented");
+		},
 
+		// this is called after every style edit
+		onChange : function () {
 			// you can access the current style contents using:
 			var code = cslEditor.getCslCode();
 		},
@@ -87,8 +88,6 @@ Here's an example containing the complete list of options for the Visual Editor.
 ```
 
 ## Interacting with the editor after instantiation
-
-After you have instantiated a cslEditor object you can interact with it.
 
 _Tip: wait until it's loaded before doing anything, you can tell this by adding an `onLoaded` callback in the constructor options_
 
@@ -180,7 +179,7 @@ require(['src/controller'], function (CSLEDIT_controller) {
 
 #### Using the console
 
-To debug to try out code in the console, wrapping all your calls in `require()` is a bit of a pain. Use `CSLEDIT_expose` to get your variables into the global `window` namespace.
+To debug or try out code in the console, wrapping all your calls in `require()` is a bit of a pain. Use `CSLEDIT_expose` to put modules into the global `window` namespace.
 
 ```javascript
 // get access to the 'src/controller' module

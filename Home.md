@@ -1,4 +1,4 @@
-# Warning: This wiki is still under construction, please check back later for complete instructions.
+_Please help by reporting errors and contributing improvements to this wiki._
 
 # CSL Editor Library Tutorial
 

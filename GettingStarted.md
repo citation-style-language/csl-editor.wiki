@@ -44,12 +44,33 @@ The code uses jQuery extensively and RequireJS for module dependencies. The code
 
 ## Coding conventions
 
-Each `.js` file except `config.js` contains a RequireJS module definition.
+- Each `.js` file except `config.js` contains a RequireJS module definition.
 
-When requiring a module with filename `FILENAME`, it's always given the variable name `CSLEDIT_$FILENAME`, e.g. `src/controller.js` becomes variable `CSLEDIT_controller`.
+- When requiring a module with filename `FILENAME`, it's always given the variable name `CSLEDIT_$FILENAME`. e.g. in the following module definition, `src/controller.js` is loaded as variable `CSLEDIT_controller`:
 
-Modules and corresponding file-names starting with a capital letter are constructor functions, modules starting with a lower case letter are single instance objects containing functions and/or variables.
+```javascript
+	require(['src/controller'], function (CSLEDIT_controller) {
+		// Add an empty 'macro' node
+		CSLEDIT_controller.exec("addNode", [0, "last", {name: macro, attributes: [], children: []} ]);
+	});
+```
 
-[node-jshint](https://github.com/jshint/node-jshint) is used to ensure a reasonably consistent coding style.
+- Modules and corresponding file-names starting with a capital letter are constructor functions, modules starting with a lower case letter are single instance objects containing functions and/or variables. e.g.:
+
+```javascript
+	define(['src/storage', 'src/VisualEditor'], function (CSLEDIT_storage, CSLEDIT_VisualEditor) {
+		// CSLEDIT_storage is a global instance
+		CSLEDIT_storage.clear();
+
+		// CSLEDIT_VisualEditor is a constructor function which requires instantiation
+		var visualEditor = new CSLEDIT_VisualEditor(new CSLEDIT_VisualEditor('#visualEditorContainer', {
+			onLoaded : function () {
+				alert("Loaded visualEditor. Current style id is " + visualEditor.getStyleId());
+			}
+		});
+	});
+```
+
+- [node-jshint](https://github.com/jshint/node-jshint) is used to ensure a reasonably consistent coding style.
 
 

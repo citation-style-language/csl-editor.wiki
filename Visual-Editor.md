@@ -96,6 +96,8 @@ _Tip: wait until it's loaded before doing anything, you can tell this by adding 
 
 This is a currently limited set of the following helper functions:
 
+***
+
 ```javascript
 	function setCslCode(cslCode)
 ```
@@ -103,10 +105,14 @@ This changes the CSL style code to `cslCode`.
 
 If the return value contains `error` then an error occured - inspect the `error` object contents for more information.
 
+***
+
 ```javascript
 	function getCslCode()
 ```
 This gets the current CSL style code.
+
+***
 
 ```javascript
 	function getStyleName()
@@ -114,6 +120,8 @@ This gets the current CSL style code.
 	function setStyleId(styleId)
 ```
 Pretty self explanatory.
+
+***
 
 ```javascript
 	function conformStyleToRepoConventions()
@@ -125,6 +133,8 @@ If they are not consistent, it will prompt the user to change them.
 If the style name matches an already existing style, it will prompt the user to continue.
 
 The return value will be false if the user doesn't wish to continue after prompting, true otherwise.
+
+***
 
 ### Reading the data (proper API)
 

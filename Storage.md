@@ -1,5 +1,3 @@
-## Data storage
-
 All user data and settings are stored within the browser on the user's local machine, so the server can be completely stateless.
 
 The `src/storage` module wraps [localStorage](https://developer.mozilla.org/en-US/docs/DOM/Storage#localStorage) to provide persistent storage for the editor. The different pages use the storage as follows:

@@ -1,5 +1,3 @@
-# Getting Started
-
 Some tips to help find your way around the code.
 
 ## cslEditorLib Directory structure

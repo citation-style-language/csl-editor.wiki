@@ -1,5 +1,3 @@
-# Search By Name
-
 ## Bare-bones example
 
 A very basic example of it's use is the [bare-bones example Search by Name page](https://github.com/citation-style-editor/csl-editor/blob/master/pages/exampleSearchByName.html).

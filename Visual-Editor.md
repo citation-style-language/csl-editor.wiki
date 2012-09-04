@@ -1,5 +1,3 @@
-# Visual Editor
-
 ## How to use
 
 This is the most basic javascript needed to use the Visual Editor.

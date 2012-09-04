@@ -71,6 +71,6 @@ The code uses jQuery extensively and RequireJS for module dependencies. The code
 	});
 ```
 
-- [node-jshint](https://github.com/jshint/node-jshint) is used to ensure a reasonably consistent coding style.
+- [node-jshint](https://github.com/jshint/node-jshint) is used to ensure a reasonably consistent coding style, there's a [.jshintrc](https://github.com/citation-style-editor/csl-editor/blob/master/.jshintrc) with the options.
 
 

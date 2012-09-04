@@ -11,7 +11,7 @@ The `src/storage` module wraps [localStorage](https://developer.mozilla.org/en-U
 - The CSL style
 - The example citations
 - The state of the layout panes
-- Experimental: you can set an alternative CSL schema on the [settings page] (https://github.com/citation-style-editor/csl-editor/blob/master/pages/settings.html))
+- Experimental: you can set an alternative CSL schema on the [settings page] (https://github.com/citation-style-editor/csl-editor/blob/master/pages/settings.html)
 
 **Code Editor**
 - The CSL style

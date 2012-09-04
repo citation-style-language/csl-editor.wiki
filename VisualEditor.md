@@ -24,6 +24,8 @@ Most of this is boilerplate needed for RequireJS, the interesting line is this:
 
 This sets up the Visual Editor within the `#visualEditorContainer` div. See the 'Full configuration options' example below to see all possible options.
 
+The Visual Editor uses persistent storage in the browser to retain state, see [[Storage]].
+
 ## Bare-bones example
 
 A very basic example of it's use is the [bare-bones example Visual Editor page](https://github.com/citation-style-editor/csl-editor/blob/master/pages/exampleVisualEditor.html).

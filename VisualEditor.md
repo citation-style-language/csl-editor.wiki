@@ -86,16 +86,47 @@ Here's an example containing the complete list of options for the Visual Editor.
 	});
 ```
 
+## Interacting with the editor after instantiation
 
-## Important modules
+After you have instantiated a cslEditor object you can interact with it.
 
-`CSLEDIT_VisualEditor`
+_Tip: wait until it's loaded before doing anything, you can tell this by adding an `onLoaded` callback in the constructor options_
 
-`CSLEDIT_controller`
+### Simple API
 
-`CSLEDIT_data`
+This is a currently limited set of the following helper functions:
 
+```javascript
+	function setCslCode(cslCode)
+```
+This changes the CSL style code to `cslCode`.
 
-`CSLEDIT_schema`
+If the return value contains `error` then an error occured - inspect the `error` object contents for more information.
+
+```javascript
+	function getCslCode()
+```
+This gets the current CSL style code.
+
+```javascript
+	function getStyleName()
+	function getStyleId()
+	function setStyleId(styleId)
+```
+Pretty self explanatory.
+
+```javascript
+	function conformStyleToRepoConventions()
+```
+This checks if the style title, style ID, and rel=self link are consistent with the convention used for new styles in the [CSL styles repo](https://github.com/citation-style-language/styles).
+
+If they are not consistent, it will prompt the user to change them.
+
+If the style name matches an already existing style, it will prompt the user to continue.
+
+The return value will be false if the user doesn't wish to continue after prompting, true otherwise.
+
+### Reading the data (proper API)
+
 
 

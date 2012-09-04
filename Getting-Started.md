@@ -22,19 +22,6 @@ Some tips to help find your way around the code.
 
 - `src/` The javascript source files.
 
-## To reconfigure
-
-This needs to be done if you update the `external/csl-styles` or `external/csl-schema` submodules or any code affecting the example citation generation.
-
-- Run `configure.sh`
-
-This does the following:
-
-1. Converts the CSL schema files in `cslEditorLib/external/csl-schema` to `.rng` format.
-2. Generates example citations and bibliographies for all the styles in `cslEditorLib/external/csl-styles` using the reference metadata in `cslEditorLib/src/exampleData.js`
-
-All output goes into the `generated/` directory, which is checked in to the repository for convenience.
-
 ## RequireJS and jQuery
 
 The code uses jQuery extensively and RequireJS for module dependencies. The code will make a lot more sense if you familiarise yourself with these.
@@ -72,4 +59,17 @@ The code uses jQuery extensively and RequireJS for module dependencies. The code
 ```
 
 - [node-jshint](https://github.com/jshint/node-jshint) is used to ensure a reasonably consistent coding style, there's a [.jshintrc](https://github.com/citation-style-editor/csl-editor/blob/master/.jshintrc) with the options.
+
+## Reconfigure
+
+This only needs to be done if you change `external/csl-styles` or `external/csl-schema` submodules or any code affecting the example citation generation.
+
+- Run `configure.sh`
+
+This does the following:
+
+1. Converts the CSL schema files in `cslEditorLib/external/csl-schema` to `.rng` format.
+2. Generates example citations and bibliographies for all the styles in `cslEditorLib/external/csl-styles` using the reference metadata in `cslEditorLib/src/exampleData.js`
+
+All output goes into the `generated/` directory, which is checked in to the repository for convenience.
 

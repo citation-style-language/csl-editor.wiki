@@ -10,4 +10,3 @@ Follow instructions in the [reference implementation README.md](https://github.c
 - [[Search By Example]]
 - [[Visual Editor]]
 - [[Code Editor]]
-

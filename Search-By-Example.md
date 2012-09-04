@@ -1,0 +1,12 @@
+# Search By Example
+
+## Bare-bones example
+
+A basic example of it's use is the [bare-bones example Search by Example page](https://github.com/citation-style-editor/csl-editor/blob/master/pages/exampleSearchByExample.html).
+
+## Reference implementation
+
+See the relevant files in the reference implementation for a more complete example:
+
+- [searchByExample/index.php](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/searchByExample/index.php)
+- [src/searchByExamplePage.js](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/src/searchByExamplePage.js)

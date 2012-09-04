@@ -55,7 +55,7 @@ The code uses jQuery extensively and RequireJS for module dependencies. The code
 	});
 ```
 
-- Modules starting with a capital letter are constructor functions, modules starting with a lower case letter are single instance objects containing functions and/or variables. e.g.:
+- Modules starting with a capital letter are constructor functions, modules starting with a lower case letter are global instances. e.g.:
 
 ```javascript
 	define(['src/storage', 'src/VisualEditor'], function (CSLEDIT_storage, CSLEDIT_VisualEditor) {

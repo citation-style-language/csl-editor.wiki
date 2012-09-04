@@ -4,10 +4,10 @@
 
 Follow instructions in the [reference implementation README.md](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/README.md) to get the reference implementation up and running before continuing.
 
-- [Getting Started](./wiki/GettingStarted.md)
+- [Getting Started](./wiki/GettingStarted)
 - TODO: Search by Name guide
 - TODO: Search by Example guide
-- [Visual Editor](./wiki/VisualEditor.md)
+- [Visual Editor](./wiki/VisualEditor)
 - TODO: Code Editor guide
 
 # Appendicies

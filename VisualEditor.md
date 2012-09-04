@@ -1,21 +1,19 @@
 # Visual Editor
 
-This is by far the most complicated page of the four.
-
 ## How to use
 
 This is the most basic javascript needed to use the Visual Editor.
 
 ```javascript
-		require.config({
-			baseUrl: "..", // should be the path to cslEditorLib/
-			urlArgs : "bust=$GIT_COMMIT"
+	require.config({
+		baseUrl: "..", // should be the path to cslEditorLib/
+		urlArgs : "bust=$GIT_COMMIT"
+	});
+	requirejs(['src/config'], function (config) {
+		require(['src/VisualEditor'], function (CSLEDIT_VisualEditor) {
+			var cslEditor = new CSLEDIT_VisualEditor('#visualEditorContainer', { /* options go here */ });
 		});
-		requirejs(['src/config'], function (config) {
-			require(['src/VisualEditor'], function (CSLEDIT_VisualEditor) {
-				var cslEditor = new CSLEDIT_VisualEditor('#visualEditorContainer', { /* options go here */ });
-			});
-		});
+	});
 ```
 
 Most of this is boilerplate needed for RequireJS, the interesting line is this:
@@ -24,10 +22,7 @@ Most of this is boilerplate needed for RequireJS, the interesting line is this:
 	var cslEditor = new CSLEDIT_VisualEditor('#visualEditorContainer', { /* options go here */ });
 ```
 
-This instantiates a `CSLEDIT_VisualEditor`, the arguments are:
-
-1. The CSS selector of the div that you want the editor to go inside, it's CSS must specify a minimum width and height which it will expand to fill.
-2. Options to customise the editor, [see here for all possible options](MISSING).
+This sets up the Visual Editor within the `#visualEditorContainer` div. See the 'Full configuration options' example below to see all possible options.
 
 ## Bare-bones example
 
@@ -40,7 +35,7 @@ See the relevant files in the reference implementation for a more complete examp
 - [visualEditor/index.php](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/visualEditor/index.php)
 - [src/visualEditorPage.js](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/src/visualEditorPage.js)
 
-## Configuration Options
+## Full configuration options example
 
 Here's an example containing the complete list of options for the Visual Editor.
 

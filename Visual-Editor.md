@@ -96,8 +96,6 @@ _Tip: wait until it's loaded before doing anything, you can tell this by adding 
 
 This is a currently limited set of the following helper functions:
 
-***
-
 ```javascript
 	function setCslCode(cslCode)
 ```
@@ -105,14 +103,10 @@ This changes the CSL style code to `cslCode`.
 
 If the return value contains `error` then an error occured - inspect the `error` object contents for more information.
 
-***
-
 ```javascript
 	function getCslCode()
 ```
 This gets the current CSL style code.
-
-***
 
 ```javascript
 	function getStyleName()
@@ -120,8 +114,6 @@ This gets the current CSL style code.
 	function setStyleId(styleId)
 ```
 Pretty self explanatory.
-
-***
 
 ```javascript
 	function conformStyleToRepoConventions()
@@ -134,9 +126,72 @@ If the style name matches an already existing style, it will prompt the user to 
 
 The return value will be false if the user doesn't wish to continue after prompting, true otherwise.
 
-***
+### The internal API
 
-### Reading the data (proper API)
+To use the internal API functions, you need to require the appropriate module(s) first.
 
+Here are a couple of examples, please browse the source code to learn more.
 
+#### Reading the style contents
 
+```javascript
+// note: src/dataInstance -> CSLEDIT_data is the only exception to 
+//       the convention that the variable name always matches the 
+//       module source code name, mainly because src/Data.js and 
+//       src/data.js are the same file on windows
+require(['src/dataInstance'], function (CSLEDIT_data) {
+	// get all text nodes within the root of a macro node
+	var textNodesInMacro = CSLEDIT_data.getNodesFromPath("style/macro/text");
+
+	$.each(textNodesInMacro, function (i, node) {
+		console.log("text node " + i + " has cslId: " + node.cslId;
+	});
+});
+```
+
+#### Changing the style
+
+**IMPORTANT:** All style changes must go through src/controller if the Visual Editor UI is running.
+
+```javascript
+require(['src/controller'], function (CSLEDIT_controller) {
+	// There are only 5 possible commands to alter a style:
+
+	// - addNode
+	// - removeNode
+	// - amendNode
+	// - moveNode
+	// - setCslCode
+
+	// Use CSLEDIT_controller.exec(commandName, argumentList) to issue commands
+
+	// See the corresponding function definition in 'src/Data' for the arguments in argumentList
+
+	// e.g. add an empty macro node
+	CSLEDIT_controller.exec("addNode", [0, "last", {name: "macro"}]);
+
+	// To undo the last command
+	CSLEDIT_controller.undo();
+
+	// To redo a command you just undid
+	CSLEDIT_controller.redo();
+});
+```
+
+#### Using the console
+
+To debug to try out code in the console, wrapping all your calls in `require()` is a bit of a pain. Use `CSLEDIT_expose` to get your variables into the global `window` namespace.
+
+```javascript
+// get access to the 'src/controller' module
+CSLEDIT_expose('controller');
+CSLEDIT_controller.undo();
+
+// get access to the 'src/exampleCitations' module
+CSLEDIT_expose('exampleCitations');
+
+// let's see the JSON data for first reference in example citation 0
+var referenceIndexes = CSLEDIT_exampleCitations.getReferenceIndexesForCitation(0);
+var firstReference = CSLEDIT_exampleCitations.getReferences()[referenceIndexes[0]];
+console.log("The first reference in citation 0 is " + JSON.stringify(firstReference));
+```

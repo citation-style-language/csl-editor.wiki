@@ -2,8 +2,8 @@ All user data and settings are stored within the browser on the user's local mac
 
 The `src/storage.js` module wraps [localStorage](https://developer.mozilla.org/en-US/docs/DOM/Storage#localStorage) to provide persistent storage for the editor, or falls back to simple session storage if localStorage isn't available. The different pages use the storage as follows:
 
-**Search by Name** and **Search by Example**
-- Not used in the core library, although the [reference implementation](https://github.com/citation-style-editor/csl-editor-demo-site) uses it when the `Edit` button is pressed to store the CSL style before opening the Visual Editor page.
+**Search by Name** and **Search by Example** 
+- Not used by default. But the [reference implementation](https://github.com/citation-style-editor/csl-editor-demo-site) uses it when the `Edit` button is pressed to store the CSL style before opening the Visual Editor page.
 
 **Visual Editor**
 - The CSL style

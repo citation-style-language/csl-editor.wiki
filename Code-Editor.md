@@ -16,3 +16,13 @@ See the relevant files in the reference implementation for a more complete examp
 		initialCslCode : '<style>this style is not valid!</style>'
 	});
 ```
+
+## Interacting with it once it's running
+
+```javascript
+	require(['src/dataInstance'], function (CSLEDIT_data) {
+		// Get the current csl code:
+		var cslCode = CSLEDIT_data.getCslCode();
+		alert('csl code: ' + cslCode);
+	});
+```

@@ -6,5 +6,5 @@ A very basic example of it's use is the [bare-bones example Code Editor page](ht
 
 See the relevant files in the reference implementation for a more complete example:
 
-- [codeEditor/index.php](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/codeEditor/index.ph)
+- [codeEditor/index.php](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/codeEditor/index.php)
 - [src/codeEditorPage.js](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/src/codeEditorPage.js)

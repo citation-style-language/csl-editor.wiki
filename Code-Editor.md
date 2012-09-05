@@ -1,6 +1,6 @@
 ## Bare-bones example
 
-A very basic example of it's use is the [bare-bones example Code Editor page](https://github.com/citation-style-editor/csl-editor/blob/master/pages/exampleCodeEditor.html).
+A basic example of it's use is the [bare-bones example Code Editor page](https://github.com/citation-style-editor/csl-editor/blob/master/pages/exampleCodeEditor.html).
 
 ## Reference implementation
 

@@ -23,6 +23,10 @@ See the relevant files in the reference implementation for a more complete examp
 	require(['src/dataInstance'], function (CSLEDIT_data) {
 		// Get the current csl code:
 		var cslCode = CSLEDIT_data.getCslCode();
-		alert('csl code: ' + cslCode);
+		alert('CSL code: ' + cslCode);
+
+		// Get the current style name
+		var title = CSLEDIT_data.getNodesFromPath("style/info/title")[0].textValue;
+		alert('Style Title: ' + title);
 	});
 ```

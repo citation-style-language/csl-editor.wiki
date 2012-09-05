@@ -148,7 +148,7 @@ require(['src/dataInstance'], function (CSLEDIT_data) {
 
 #### Changing the style
 
-**IMPORTANT:** All style changes must go through src/controller if the Visual Editor UI is running.
+**IMPORTANT:** All style changes must go through `src/controller` if the Visual Editor UI is running.
 
 ```javascript
 require(['src/controller'], function (CSLEDIT_controller) {

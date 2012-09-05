@@ -13,7 +13,10 @@ See the relevant files in the reference implementation for a more complete examp
 
 ```javascript
 	var codeEditor = new CSLEDIT_CodeEditor('#codeEditorContainer', {
-		initialCslCode : '<style>this style is not valid!</style>'
+		initialCslCode : '<style>this style is not valid!</style>',
+		onChange : function (cslCode) {
+			// do something after each change
+		}
 	});
 ```
 

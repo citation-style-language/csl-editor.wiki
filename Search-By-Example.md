@@ -11,6 +11,8 @@ See the relevant files in the reference implementation for a more complete examp
 
 ## Full configuration options example
 
+_Identical options to Search By Name_
+
 ```javascript
 	var searchByExample = new CSLEDIT_SearchByExample($('#mainContainer'), {
 		// If this isn't present - the "Edit" button won't appear

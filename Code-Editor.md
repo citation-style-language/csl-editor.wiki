@@ -8,3 +8,11 @@ See the relevant files in the reference implementation for a more complete examp
 
 - [codeEditor/index.php](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/codeEditor/index.php)
 - [src/codeEditorPage.js](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/src/codeEditorPage.js)
+
+## Full configuration options example
+
+```javascript
+	var codeEditor = new CSLEDIT_CodeEditor('#codeEditorContainer', {
+		initialCslCode : '<style>this style is not valid!</style>'
+	});
+```

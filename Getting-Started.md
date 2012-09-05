@@ -1,6 +1,6 @@
 Some tips to help find your way around the code.
 
-## cslEditorLib Directory structure
+## Directory structure
 
 - `content/` Just the `newStyle.csl` template at present.
 - `css/` The .css style files.
@@ -12,18 +12,13 @@ Some tips to help find your way around the code.
 - `pages/` To open in your browser. Example bare-bones versions of the four pages, a settings page, and test pages.
 - `src/` The javascript source files.
 
-## RequireJS and jQuery
+## Javascript modules
 
-The code uses jQuery extensively and RequireJS for module dependencies. The code will make a lot more sense if you familiarise yourself with these.
-
-- [jQuery](http://jquery.com/)
-- [RequireJS](http://requirejs.org/)
-
-## Coding conventions
+- The code uses RequireJS for module dependencies.
 
 - Each `.js` file except `config.js` contains a RequireJS module definition.
 
-- When requiring a module with filename `FILENAME`, it's always given the variable name `CSLEDIT_$FILENAME`. e.g. in the following module definition, `src/controller.js` is loaded as variable `CSLEDIT_controller`:
+- When used, modules are always given the variable name `CSLEDIT_$FILENAME`. e.g. in the following module definition, `src/controller.js` is loaded as variable `CSLEDIT_controller`:
 
 ```javascript
 	require(['src/controller'], function (CSLEDIT_controller) {
@@ -48,9 +43,11 @@ The code uses jQuery extensively and RequireJS for module dependencies. The code
 	});
 ```
 
+## Coding Style
+
 - [node-jshint](https://github.com/jshint/node-jshint) is used to ensure a reasonably consistent coding style, there's a [.jshintrc](https://github.com/citation-style-editor/csl-editor/blob/master/.jshintrc) with the options.
 
-## Reconfigure
+## Reconfiguring
 
 This only needs to be done if you change `external/csl-styles` or `external/csl-schema` submodules or any code affecting the example citation generation.
 

@@ -15,17 +15,17 @@ _Identical options to Search By Example_
 
 ```javascript
 	var searchByName = new CSLEDIT_SearchByName($('#mainContainer'), {
-		// If this isn't present - the "Edit" button won't appear
+		// If this isn't present - the "Edit" buttons won't appear
 		editStyle_func : function (styleId) {
 			// do something with the styleId
 		},
 
-		// If this isn't present, the "View Code" button won't appear
+		// If this isn't present, the "View Code" buttons won't appear
 		viewCode_func :	function (styleId) {
 			// do something with the styleId
 		},
 
-		// If this isn't present, the "Install" button won't appear
+		// If this isn't present, the "Install" buttons won't appear
 		installStyle_func : function (styleId) {
 			// do something with the styleId
 		}

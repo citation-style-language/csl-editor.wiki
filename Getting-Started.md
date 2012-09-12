@@ -42,6 +42,18 @@ Some tips to help find your way around the code.
 	});
 ```
 
+_Tip: when debugging in the console, you can use a shorter notation to gain access to a module:_
+
+```javascript
+	// you can use this...
+	require('src/controller').undo();
+
+	// ...instead of this
+	require(['src/controller'], function (CSLEDIT_controller) {
+		CSLEDIT_controller.undo();
+	});
+```
+
 ## Coding Style
 
 - [node-jshint](https://github.com/jshint/node-jshint) is used to ensure a reasonably consistent coding style, there's a [.jshintrc](https://github.com/citation-style-editor/csl-editor/blob/master/.jshintrc) with the options.

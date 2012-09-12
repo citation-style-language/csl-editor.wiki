@@ -175,20 +175,48 @@ require(['src/controller'], function (CSLEDIT_controller) {
 });
 ```
 
-#### Using the console
+#### Changing the example citations
 
 To debug or try out code in the console, wrapping all your calls in `require()` is a bit of a pain. Use `CSLEDIT_expose` to put modules into the global `window` namespace.
 
 ```javascript
-// get access to the 'src/controller' module
-CSLEDIT_expose('controller');
-CSLEDIT_controller.undo();
+require(['src/exampleCitations'], function () {
+	// let's see the JSON data for first reference in example citation 0
+	var referenceIndexes = CSLEDIT_exampleCitations.getReferenceIndexesForCitation(0);
 
-// get access to the 'src/exampleCitations' module
-CSLEDIT_expose('exampleCitations');
+	console.log("Citation 0 contains the following references:");
+	$.each(referenceIndexes, function (i, referenceIndex) {
+		var referenceData = CSLEDIT_exampleCitations.getReferences()[referenceIndexes[0]];
+		console.log("reference " + i + " is " + JSON.stringify(referenceData)); 
+	});
 
-// let's see the JSON data for first reference in example citation 0
-var referenceIndexes = CSLEDIT_exampleCitations.getReferenceIndexesForCitation(0);
-var firstReference = CSLEDIT_exampleCitations.getReferences()[referenceIndexes[0]];
-console.log("The first reference in citation 0 is " + JSON.stringify(firstReference));
+	// this resets the exampleCitations to the default ones
+	// (either the ones in src/exampleData, or the ones specified in the CSLEDIT_VisualEditor options)
+	CSLEDIT.exampleCitations.resetToDefault();
+
+	// takes same input as the exampleReferences constructor option
+	CSLEDIT.exampleCitations.setReferences([
+		{
+			title : "reference 1"
+		},
+		{
+			title : "reference 2"
+		}
+	]);
+
+	// takes same input as the exampleCitations constructor option
+	CSLEDIT.exampleCitations.setCitations([[0], [0,1]]);
+
+	// Add a new reference to citation 2 (the 3rd one)
+	CSLEDIT.exampleCitations.addReference(
+		// argument 1 is a csl-data.json object
+		// (see https://github.com/citation-style-language/schema/blob/master/csl-data.json)
+		{
+			title : "New reference",
+			type: "article-journal"
+		},
+		// argument 2 (optional) is the index of the citation you want to add to
+		2
+	);
+});
 ```

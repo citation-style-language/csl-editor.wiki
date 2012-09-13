@@ -12,3 +12,9 @@ Follow the instructions in the [reference implementation README.md](https://gith
 - [[Search By Example]]
 - [[Visual Editor]]
 - [[Code Editor]]
+
+## More help
+
+You can browse dynamically generated documentation locally at `$CSL_EDITOR_LIB_URL/pages/sourceDocumentation.html` (note: this only works in the checked out directory, not the deployed directory).
+
+For further help, jump in a play around with the source code itself!

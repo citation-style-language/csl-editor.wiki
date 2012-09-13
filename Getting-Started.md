@@ -13,6 +13,8 @@ Some tips to help find your way around the code.
 
 ## Javascript modules
 
+**For dynamically generated documentation, point your browser to** `pages/sourceDocumentation.html`
+
 - The code uses RequireJS for module dependencies.
 
 - Each `.js` file except `config.js` contains a RequireJS module definition.

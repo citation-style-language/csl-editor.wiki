@@ -102,6 +102,8 @@ There is only a small set of helper functions exposed by instances of `CSLEDIT_V
 
 ## Interacting with the CSL style (MVC architecture)
 
+_Tip: all code snippets below should work if you load the Visual Editor page and paste into the Chrome's Developer Tools console._
+
 The Visual Editor uses the `CSLEDIT.data` key in `CSLEDIT_storage` (see [[Storage]]) to store a JSON representation of the current CSL style.
 
 All interaction with the CSL style by the rest of the code happens in one of two ways:
@@ -222,8 +224,6 @@ CSL styles are converted from XML form to a more convenient JSON representation 
 Note the cslId values in the above, these are often used to refer to a specific CSL node.
 
 ### Reading
-
-_Tip: all code snippets below should work if you load the Visual Editor page and paste into the Chrome's Developer Tools console._
 
 Use `CSLEDIT_data.get()` to get an XML string, the usual representation of CSL:
 

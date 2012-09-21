@@ -297,7 +297,7 @@ All the public functions of `CSLEDIT_data` are documented in `src/Data.js` so pl
 
 ### Writing
 
-To write to the current style you must use `CSLEDIT_controller`'s `exec()` function.
+To write to the current style you must use `CSLEDIT_controller.exec()` function.
 
 The arguments of `CSLEDIT_controller.exec(command, args, silent)` are:
 
@@ -433,7 +433,7 @@ require(['src/controller'], function (CSLEDIT_controller) {
 
 ## Changing the example citations
 
-The example citations metadata are also stored in `CSLEDIT_storage` (`src/storage.js`) but don't use an MVC architecture. Any module is free to read and write to them using the `CSLEDIT_exampleCitations` (`src/exampleCitations.js`) module.
+The example citations metadata are also stored in `CSLEDIT_storage` (`src/storage.js`) but don't have a separate model and controller with undo functionality. Any module is free to read and write to them using the `CSLEDIT_exampleCitations` (`src/exampleCitations.js`) module.
 
 Here's some code demonstrating how to alter the example inline citations.
 

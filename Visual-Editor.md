@@ -127,7 +127,7 @@ The return value will be false if the user doesn't wish to continue after prompt
 
 To use the internal API functions, you need to require the appropriate module(s) first.
 
-Here are a couple of examples, please browse the source code to learn more.
+Here are a couple of examples, they will work if you load the Visual Editor page and paste into the Chrome's Developer Tools console. Please browse the source code to learn more, there are plenty of comments to help you there.
 
 #### Reading the style contents
 
@@ -137,6 +137,21 @@ Here are a couple of examples, please browse the source code to learn more.
 //       module source code name, mainly because src/Data.js and 
 //       src/data.js are the same file on windows
 require(['src/dataInstance'], function (CSLEDIT_data) {
+	// display the list of style authors and contrubutors
+	var styleInfoAuthors = CSLEDIT_data.getNodesFromPath('style/info/author');
+
+	$.each(styleInfoAuthors, function (i, authorNode) {
+		// the style/author node contains child nodes with textValues
+
+		$.each(authorNode.children, function (i, authorChildNode) {
+			// authorChildNode.name can be one of
+			// - name
+			// - email
+			// - uri
+			console.log("author " + authorChildNode.name + ": " + authorChildNode.textValue);
+		});
+	});
+
 	// get all text nodes within the root of a macro node
 	var textNodesInMacro = CSLEDIT_data.getNodesFromPath("style/macro/text");
 
@@ -164,23 +179,45 @@ require(['src/controller'], function (CSLEDIT_controller) {
 
 	// See the corresponding function definition in 'src/Data' for the arguments in argumentList
 
-	// e.g. add an empty macro node
+	// add an empty macro node
 	CSLEDIT_controller.exec("addNode", [0, "last", {name: "macro"}]);
+
+	// add a contributor to the 'style/info' node
+	var styleInfoNode = CSLEDIT_data.getNodesFromPath('style/info')[0];
+	CSLEDIT_controller.exec('addNode', [styleInfoNode.cslId, "last", {
+		name : "contributor",
+		attributes : [],
+		children : [
+			{
+				name : "name",
+				textValue : name,
+				attributes : [],
+				children : []
+			},
+			{
+				name : "uri",
+				textValue : "<?php echo $_SESSION['profile_url'];?>",
+				attributes : [],
+				children : []
+			}
+		]
+		}
+	]);
 
 	// To undo the last command
 	CSLEDIT_controller.undo();
 
-	// To redo a command you just undid
+	// To redo the command you just undid
 	CSLEDIT_controller.redo();
 });
 ```
 
 #### Changing the example citations
 
-To debug or try out code in the console, wrapping all your calls in `require()` is a bit of a pain. Use `CSLEDIT_expose` to put modules into the global `window` namespace.
+Here's some code demonstrating how to alter the example inline citations.
 
 ```javascript
-require(['src/exampleCitations'], function () {
+require(['src/exampleCitations'], function (CSLEDIT_exampleCitations) {
 	// let's see the JSON data for first reference in example citation 0
 	var referenceIndexes = CSLEDIT_exampleCitations.getReferenceIndexesForCitation(0);
 
@@ -192,10 +229,10 @@ require(['src/exampleCitations'], function () {
 
 	// this resets the exampleCitations to the default ones
 	// (either the ones in src/exampleData, or the ones specified in the CSLEDIT_VisualEditor options)
-	CSLEDIT.exampleCitations.resetToDefault();
+	CSLEDIT_exampleCitations.resetToDefault();
 
 	// takes same input as the exampleReferences constructor option
-	CSLEDIT.exampleCitations.setReferences([
+	CSLEDIT_exampleCitations.setReferences([
 		{
 			title : "reference 1"
 		},
@@ -204,11 +241,14 @@ require(['src/exampleCitations'], function () {
 		}
 	]);
 
-	// takes same input as the exampleCitations constructor option
-	CSLEDIT.exampleCitations.setCitations([[0], [0,1]]);
+	// Let's make citation 0 contain reference 0 only
+	CSLEDIT_exampleCitations.setReferenceIndexesForCitation(0, [0]);
+
+	// Let's make citation 1 contain references 0 and 1
+	CSLEDIT_exampleCitations.setReferenceIndexesForCitation(1, [0, 1]);
 
 	// Add a new reference to citation 2 (the 3rd one)
-	CSLEDIT.exampleCitations.addReference(
+	CSLEDIT_exampleCitations.addReference(
 		// argument 1 is a csl-data.json object
 		// (see https://github.com/citation-style-language/schema/blob/master/csl-data.json)
 		{

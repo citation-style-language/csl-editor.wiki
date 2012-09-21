@@ -85,13 +85,11 @@ Here's an example containing the complete list of options for the Visual Editor.
 	});
 ```
 
-## Interacting with the editor after instantiation
+## Visual Editor member functions
 
-_Tip: wait until it's loaded before doing anything, you can tell this by adding an `onLoaded` callback in the constructor options_
+_Tip: after instanciating a `CSLEDIT_VisualEditor`, wait until the UI is loaded before doing anything, you can tell this by adding an `onLoaded` callback in the constructor options_
 
-### Simple API
-
-This is a currently limited set of the following helper functions:
+This is limited set of the following helper functions. I'd encourage you to look at the `src/visualEditor.js` code to see how these functions are implemented as it will help introduce you to some of the key modules.
 
 ```javascript
 	function setCslCode(cslCode)
@@ -123,13 +121,174 @@ If the style name matches an already existing style, it will prompt the user to 
 
 The return value will be false if the user doesn't wish to continue after prompting, true otherwise.
 
-### The internal API
+## Interacting with the CSL style (via MVC architecture)
 
-To use the internal API functions, you need to require the appropriate module(s) first.
+The Visual Editor uses the `CSLEDIT.data` key in `CSLEDIT_storage` (see [[Storage]]) to store a JSON representation of the current CSL style.
 
-Here are a couple of examples, they will work if you load the Visual Editor page and paste into the Chrome's Developer Tools console. Please browse the source code to learn more, there are plenty of comments to help you there.
+All interaction with the CSL style by the rest of the code happens in one of two ways:
 
-#### Reading the style contents
+1. **Reading** is done by interacting with the `CSLEDIT_data` (`src/dataInstance.js`).
+
+2. **Writing** is done by issuing commands to the `CSLEDIT_controller` (`src/controller.js`).
+
+## CSL style representation
+
+CSL styles are converted from XML form to a more convenient JSON representation by `CSLEDIT_cslParser` (`src/cslParser.js`). The XML and equivalent JSON representation of the new style template are shown here for example:
+
+### XML representation
+	```xml
+	<?xml version="1.0" encoding="utf-8"?>
+	<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="never">
+	  <info>
+		<title>No Title</title>
+		<id>Enter unique style id here</id>
+		<updated>2012-09-21T17:06:54+00:00</updated>
+	  </info>
+	  <citation>
+		<layout/>
+	  </citation>
+	  <bibliography>
+		<layout/>
+	  </bibliography>
+	</style>
+	```
+
+### JSON representation
+
+	```json
+	{
+		"name": "style",
+		"attributes": [
+			{
+				"key": "xmlns",
+				"value": "http://purl.org/net/xbiblio/csl",
+				"enabled": true
+			},
+			{
+				"key": "class",
+				"value": "in-text",
+				"enabled": true
+			},
+			{
+				"key": "version",
+				"value": "1.0",
+				"enabled": true
+			},
+			{
+				"key": "demote-non-dropping-particle",
+				"value": "never",
+				"enabled": true
+			}
+		],
+		"cslId": 0,
+		"children": [
+			{
+				"name": "info",
+				"attributes": [],
+				"cslId": 1,
+				"children": [
+					{
+						"name": "title",
+						"attributes": [],
+						"cslId": 2,
+						"children": [],
+						"textValue": "No Title"
+					},
+					{
+						"name": "id",
+						"attributes": [],
+						"cslId": 3,
+						"children": [],
+						"textValue": "Enter unique style id here"
+					},
+					{
+						"name": "updated",
+						"attributes": [],
+						"cslId": 4,
+						"children": [],
+						"textValue": "2012-09-21T17:06:57+00:00"
+					}
+				]
+			},
+			{
+				"name": "citation",
+				"attributes": [],
+				"cslId": 5,
+				"children": [
+					{
+						"name": "layout",
+						"attributes": [],
+						"cslId": 6,
+						"children": []
+					}
+				]
+			},
+			{
+				"name": "bibliography",
+				"attributes": [],
+				"cslId": 7,
+				"children": [
+					{
+						"name": "layout",
+						"attributes": [],
+						"cslId": 8,
+						"children": []
+					}
+				]
+			}
+		]
+	}
+
+	```
+
+Note the cslId values in the above, these are often used to refer to a specific CSL node.
+
+### Reading
+
+_Tip: all code snippets below should work if you load the Visual Editor page and paste into the Chrome's Developer Tools console._
+
+Use `CSLEDIT_data` (`src/dataInstance.js`) to get information about the current CSL style.
+
+Use `CSLEDIT_data.get()` to get an XML string, the usual representation of CSL:
+
+```javascript
+require(['src/dataInstance'], function (CSLEDIT_data) {
+
+	var cslCode = CSLEDIT_data.getCslCode();
+
+	console.log("This is the entire CSL style in XML form:");
+	console.log(cslCode);
+});
+```
+
+Use `CSLEDIT_data.get()` to get a more useful JSON representation of the root `style` node (i.e. the entire CSL style):
+
+```javascript
+require(['src/dataInstance'], function (CSLEDIT_data) {
+
+	var cslData = CSLEDIT_data.get();
+
+	console.log("This is the entire CSL style in a JSON representation:");
+	console.log(JSON.stringify(cslData, null, 4));
+});
+```
+
+Use `CSLEDIT_data.getNode()` to get a specific CSL node by it's cslId:
+
+```javascript
+require(['src/dataInstance'], function (CSLEDIT_data) {
+
+	// cslId 0 will always by the 'style' node
+	// let's see what the first child of 'style' is,
+	// which will have cslId 1 and typically be the 'style/info' node
+	var cslNode1 = CSLEDIT_data.getNode(1);
+
+	console.log("This is the CSL node with cslId === 1");
+	console.log(JSON.stringify(cslNode1, null, 4));
+});
+```
+
+Use `CSLEDIT_data.getNodesFromPath()` to get a list of CSL nodes with the given path:
 
 ```javascript
 // note: src/dataInstance -> CSLEDIT_data is the only exception to 
@@ -161,28 +320,33 @@ require(['src/dataInstance'], function (CSLEDIT_data) {
 });
 ```
 
-#### Changing the style
+All the public functions of `CSLEDIT_data` are documented in `src/Data.js` so please check there for more info.
 
-**IMPORTANT:** All style changes must go through `src/controller` if the Visual Editor UI is running.
+### Writing
+
+To write to the current style you must use `CSLEDIT_controller`'s `exec()` function.
+
+The arguments of `CSLEDIT_controller.exec(command, args, silent)` are:
+
+- `command` - the name of the function in `CSLEDIT_data`, see `src/Data.js` for the definitions
+	- `addNode`
+	- `deleteNode`
+	- `moveNode`
+	- `amendNode`
+	- `setCslCode`
+	
+- `args` - the list of arguments to pass to the function specified in `command`
+
+- `silent` (optional) - if true, this will not display an error message in case of error
+
+Here is an example of each of the 5 possible commands:
+
+#### addNode
+
+Add a contributor to the 'style/info' node:
 
 ```javascript
 require(['src/controller'], function (CSLEDIT_controller) {
-	// There are only 5 possible commands to alter a style:
-
-	// - addNode
-	// - removeNode
-	// - amendNode
-	// - moveNode
-	// - setCslCode
-
-	// Use CSLEDIT_controller.exec(commandName, argumentList) to issue commands
-
-	// See the corresponding function definition in 'src/Data' for the arguments in argumentList
-
-	// add an empty macro node
-	CSLEDIT_controller.exec("addNode", [0, "last", {name: "macro"}]);
-
-	// add a contributor to the 'style/info' node
 	var styleInfoNode = CSLEDIT_data.getNodesFromPath('style/info')[0];
 	CSLEDIT_controller.exec('addNode', [styleInfoNode.cslId, "last", {
 		name : "contributor",
@@ -203,16 +367,98 @@ require(['src/controller'], function (CSLEDIT_controller) {
 		]
 		}
 	]);
-
-	// To undo the last command
-	CSLEDIT_controller.undo();
-
-	// To redo the command you just undid
-	CSLEDIT_controller.redo();
 });
 ```
 
-#### Changing the example citations
+#### deleteNode
+
+Delete the node with cslId 8:
+
+```javascript
+require(['src/controller'], function (CSLEDIT_controller) {
+	CSLEDIT_controller.exec('deleteNode', [8]);
+});
+```
+
+#### moveNode
+
+Move node with cslId 7 to *after* cslId 3:
+
+```javascript
+require(['src/controller'], function (CSLEDIT_controller) {
+	CSLEDIT_controller.exec('moveNode', [7, 3, "after"]);
+});
+```
+
+Move node with cslId 7 to the *last* child *within* cslId 3:
+
+```javascript
+require(['src/controller'], function (CSLEDIT_controller) {
+	CSLEDIT_controller.exec('moveNode', [7, 3, "last"]);
+});
+```
+
+#### amendNode
+
+Specify new properties for node 7:
+
+(Note: ammendNode will ignore child elements, use addNode if you need to add a sub-tree recursively)
+
+```javascript
+require(['src/controller'], function (CSLEDIT_controller) {
+	CSLEDIT_controller.exec('amendNode', [7, {
+		name : text,
+		attributes : [
+			{
+				key: "macro",
+				value: "author-short"
+		]
+	}]);
+});
+```
+
+#### setCslCode
+
+Completely change the CSL style using a string containing XML:
+
+```javascript
+require(['src/controller'], function (CSLEDIT_controller) {
+	// This command won't complete, and will display an error because the style is not valid
+	CSLEDIT_controller.exec('setCslCode', ["<style>Invalid style!!</style>"]);
+});
+```
+
+### Undo and Redo
+
+`CSLEDIT_controller` allows undo and redo of all the above commands.
+
+#### undo
+
+To undo the last command:
+
+```javascript
+require(['src/controller'], function (CSLEDIT_controller) {
+	// check commandHistory first
+	if (CSLEDIT_controller.commandHistory.length > 0) {
+		CSLEDIT_controller.undo();
+	}
+});
+```
+
+#### redo
+
+To redo a command that you just undid:
+
+```javascript
+require(['src/controller'], function (CSLEDIT_controller) {
+	// check undoCommandHistory first
+	if (CSLEDIT_controller.undoCommandHistory.length > 0) {
+		CSLEDIT_controller.redo();
+	}
+});
+```
+
+## Changing the example citations
 
 Here's some code demonstrating how to alter the example inline citations.
 
@@ -260,4 +506,8 @@ require(['src/exampleCitations'], function (CSLEDIT_exampleCitations) {
 	);
 });
 ```
+
+## More help
+
+Please browse the source code to learn more, there are plenty of comments to help you there.
 

@@ -89,39 +89,18 @@ Here's an example containing the complete list of options for the Visual Editor.
 
 _Tip: after instanciating a `CSLEDIT_VisualEditor`, wait until the UI is loaded before doing anything, you can tell this by adding an `onLoaded` callback in the constructor options_
 
-This is limited set of the following helper functions. I'd encourage you to look at the `src/visualEditor.js` code to see how these functions are implemented as it will help introduce you to some of the key modules.
+There is only a small set of helper functions exposed by instances of `CSLEDIT_VisualEditor`. I'd encourage you to look at the `src/visualEditor.js` code to see the documentation for these functions. It's worth looking at the function implementions too as they are quite simple and will help introduce you to other important modules like `CSLEDIT_data` and `CSLEDIT_controller`.
 
 ```javascript
 	function setCslCode(cslCode)
-```
-This changes the CSL style code to `cslCode`.
-
-If the return value contains `error` then an error occured - inspect the `error` object contents for more information.
-
-```javascript
 	function getCslCode()
-```
-This gets the current CSL style code.
-
-```javascript
 	function getStyleName()
 	function getStyleId()
 	function setStyleId(styleId)
-```
-Pretty self explanatory.
-
-```javascript
 	function conformStyleToRepoConventions()
 ```
-This checks if the style title, style ID, and rel=self link are consistent with the convention used for new styles in the [CSL styles repo](https://github.com/citation-style-language/styles).
 
-If they are not consistent, it will prompt the user to change them.
-
-If the style name matches an already existing style, it will prompt the user to continue.
-
-The return value will be false if the user doesn't wish to continue after prompting, true otherwise.
-
-## Interacting with the CSL style (via MVC architecture)
+## Interacting with the CSL style (MVC architecture)
 
 The Visual Editor uses the `CSLEDIT.data` key in `CSLEDIT_storage` (see [[Storage]]) to store a JSON representation of the current CSL style.
 
@@ -136,7 +115,7 @@ All interaction with the CSL style by the rest of the code happens in one of two
 CSL styles are converted from XML form to a more convenient JSON representation by `CSLEDIT_cslParser` (`src/cslParser.js`). The XML and equivalent JSON representation of the new style template are shown here for example:
 
 ### XML representation
-	```xml
+```xml
 	<?xml version="1.0" encoding="utf-8"?>
 	<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="never">
 	  <info>
@@ -151,11 +130,11 @@ CSL styles are converted from XML form to a more convenient JSON representation 
 		<layout/>
 	  </bibliography>
 	</style>
-	```
+```
 
 ### JSON representation
 
-	```json
+```json
 	{
 		"name": "style",
 		"attributes": [
@@ -238,16 +217,13 @@ CSL styles are converted from XML form to a more convenient JSON representation 
 			}
 		]
 	}
-
-	```
+```
 
 Note the cslId values in the above, these are often used to refer to a specific CSL node.
 
 ### Reading
 
 _Tip: all code snippets below should work if you load the Visual Editor page and paste into the Chrome's Developer Tools console._
-
-Use `CSLEDIT_data` (`src/dataInstance.js`) to get information about the current CSL style.
 
 Use `CSLEDIT_data.get()` to get an XML string, the usual representation of CSL:
 
@@ -459,6 +435,8 @@ require(['src/controller'], function (CSLEDIT_controller) {
 ```
 
 ## Changing the example citations
+
+The example citations metadata are also stored in `CSLEDIT_storage` (`src/storage.js`) but don't use an MVC architecture. Any module is free to read and write to them using the `CSLEDIT_exampleCitations` (`src/exampleCitations.js`) module.
 
 Here's some code demonstrating how to alter the example inline citations.
 

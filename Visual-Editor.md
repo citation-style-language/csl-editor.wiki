@@ -229,7 +229,6 @@ Use `CSLEDIT_data.get()` to get an XML string, the usual representation of CSL:
 
 ```javascript
 require(['src/dataInstance'], function (CSLEDIT_data) {
-
 	var cslCode = CSLEDIT_data.getCslCode();
 
 	console.log("This is the entire CSL style in XML form:");
@@ -241,7 +240,6 @@ Use `CSLEDIT_data.get()` to get a more useful JSON representation of the root `s
 
 ```javascript
 require(['src/dataInstance'], function (CSLEDIT_data) {
-
 	var cslData = CSLEDIT_data.get();
 
 	console.log("This is the entire CSL style in a JSON representation:");
@@ -253,7 +251,6 @@ Use `CSLEDIT_data.getNode()` to get a specific CSL node by it's cslId:
 
 ```javascript
 require(['src/dataInstance'], function (CSLEDIT_data) {
-
 	// cslId 0 will always by the 'style' node
 	// let's see what the first child of 'style' is,
 	// which will have cslId 1 and typically be the 'style/info' node

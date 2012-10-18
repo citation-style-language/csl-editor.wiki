@@ -1,3 +1,5 @@
+_Please help by reporting errors and contributing improvements to this wiki. If you encounter bugs in the CSL Editor please create a new [Github Issue](https://github.com/citation-style-editor/csl-editor/issues)_
+
 # Search styles
 
 ![001](img/user-guide/001.png)

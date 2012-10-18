@@ -1,4 +1,5 @@
 # Search styles
+![test](img/user-guide/001.png)
 The homepage of the CSL Editor prompts a user to (1) Find a style, (2) Edit the style, (3) Use the style.  Users may find a style if they know its name (Search by name) or if you know the general format of that style (Search by example).
 
 Searching by example requires a user to adapt the details provided in an example citation to the formatting of the style they want to find the name of.

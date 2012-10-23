@@ -1,5 +1,7 @@
 This tutorial explains how to use the citation style editor with Mendeley Desktop in order to customize the look of citations and bibliography entries created with Mendeley's citation tools.
 
+## Customizing Citation Styles
+
 Here, we have used Mendeley Desktop's plugin for Microsoft Word to cite a paper from our Mendeley library in a blank Word document.  The citation and bibliography are currently using the APA 6th Edition style.
 
 ![Citation and bibliography entry using APA 6th Ed. style in Microsoft Word](img/user-guide-mendeley/editor-1-word-initial-style.png)
@@ -10,7 +12,7 @@ The first step is to go to Mendeley Desktop and open the citation style dialog b
 
 The style browser shows a list of styles that are currently installed.  At this point, you can either select a different style or add styles from a repository of thousands via the 'Get More Styles' tab.
 
-If you cannot find an existing style that meets your needs, you can customize an existing style.  To do this, right click on the style that is closest to the one you need and select '**Edit Style**'.  This will open the Citation Style Editor in your browser, a tool that allows you to customize citation styles visually.
+If you cannot find an existing style that meets your needs, you can customize an existing style.  To do this, right click on the style that is closest to the one you need and select **Edit Style**.  This will open the Citation Style Editor in your browser, a tool that allows you to customize citation styles visually.
 
 ![Launching the style editor](img/user-guide-mendeley/editor-3-launch-style-editor.png)
 
@@ -40,7 +42,7 @@ After accepting the prompt, Mendeley Desktop will download the style and show a 
 
 ![Notification showing that the style has been saved to Mendeley Desktop](img/user-guide-mendeley/editor-9-mendeley-notification.png)
 
-We now want to use our customized style in our Word docuemnt.  To do this, switch back to Word and click the '**Refresh**' button to update the style list (or just click on the style list and select 'More Styles...').
+We now want to use our customized style in our Word document.  To do this, switch back to Word and click the **Refresh** button to update the style list (or just click on the style list and select 'More Styles...').
 
 ![Refreshing the style list in the Word document](img/user-guide-mendeley/editor-10-word-refresh-style-list.png)
 
@@ -51,3 +53,13 @@ Select the customized style and Mendeley Desktop will then update your citations
 You can see that Word is now displaying the inline citations using square brackets instead of rounded ones.  The link to the style is saved in the Word document, so if you share it with another user of Mendeley or open it on another computer, the style will be automatically fetched.
 
 ![The Word document is now using the customized style](img/user-guide-mendeley/editor-12-view-customized-style.png)
+
+## Sharing Citation Styles
+
+You can share the styles you create in the style editor with other Mendeley users.  The same styles can also be used with other tools that use the CSL format to describe styles, such as Zotero and Papers.
+
+To share a style with another Mendeley user, all you need to do is to give them the link to the style.  This is the link that appears in the 'ID' field in the style editor.
+
+When another user gets the link, they can add the style to Mendeley Desktop by pasting it in the **Download Style** box in the citation style dialog and clicking **Download**.
+
+![Installing a style shared by another user](img/user-guide-mendeley/editor-13-share-style.png)

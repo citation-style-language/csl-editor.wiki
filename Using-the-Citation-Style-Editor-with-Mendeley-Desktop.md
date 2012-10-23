@@ -1,8 +1,12 @@
-This tutorial explains how to use the citation style editor with Mendeley Desktop in order to customize the look of citations and bibliography entries created with Mendeley's citation tools.
+Mendeley Desktop comes with a large repository of styles provided by the [citationstyles.org](http://citationstyles.org) project.  You can browse them from within Mendeley Desktop by going to **View -> More Styles -> Citation Styles**.  If you cannot find the style you need, there is a style editor which you can use to customize existing styles.
+
+This tutorial explains how to use the style editor with Mendeley Desktop in order to customize the look of citations and bibliography entries created with Mendeley's citation tools.
+
+*The style editor is integrated with Mendeley Desktop 1.7 and later. This version is currently available as a preview, which you can [download here](http://www.mendeley.com/download-mendeley-desktop/preview/).*
 
 ## Customizing Citation Styles
 
-Here, we have used Mendeley Desktop's plugin for Microsoft Word to cite a paper from our Mendeley library in a blank Word document.  The citation and bibliography are currently using the APA 6th Edition style.
+We'll start by using Mendeley Desktop's plugin for Microsoft Word to cite a paper from our Mendeley library in a blank Word document.  The citation and bibliography are currently using the APA 6th Edition style.
 
 ![Citation and bibliography entry using APA 6th Ed. style in Microsoft Word](img/user-guide-mendeley/editor-1-word-initial-style.png)
 

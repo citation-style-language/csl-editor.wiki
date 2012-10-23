@@ -20,11 +20,11 @@ If you cannot find an existing style that meets your needs, you can customize an
 
 ![Launching the style editor](img/user-guide-mendeley/editor-3-launch-style-editor.png)
 
-The style editor saves any customized styles online with your Mendeley account, so you can share them with other users of Mendeley and access them easily from different computers.  To do this, the we'll need to give the style editor permission to access your Mendeley account:
+The style editor saves any customized styles online with your Mendeley account, so you can share them with other users of Mendeley and access them easily from different computers.  In order to do this, the style editor will ask for permission to access your account.  Click **Accept** to continue.
 
 ![Logging into the editor with your Mendeley account](img/user-guide-mendeley/editor-4-mendeley-login.png)
 
-After accepting the prompt, the style editor will create a new style based on the one that was selected in Mendeley Desktop.  This style is currently identical to the original one, except for the title which has your name added to it.  I suggest giving the style a helpful name at this point, as this will be shown in Mendeley's citation style browser in future.
+After accepting the prompt, the style editor will create a new style based on the one that was selected in Mendeley Desktop.  This style is currently identical to the original one, except that your name will be added to the title.  It is a good idea to give the style a helpful title as this point, as this will be shown in Mendeley Desktop in future.  To do this, click in the *Title* box in the options below the example citation and enter the new title.
 
 The other important aspect of a style is its ID.  This is a link which you or other users can later use to share the style.  Every new style needs its own unique ID.  The style editor has automatically chosen one for us.
 

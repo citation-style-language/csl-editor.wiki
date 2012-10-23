@@ -30,7 +30,9 @@ The other important aspect of a style is its ID.  This is a link which you or ot
 
 ![Editing the title of the style](img/user-guide-mendeley/editor-5-edit-style-title.png)
 
-The next thing we'll do is to make a simple change to the style.  Here we want to change the citations to use square brackets instead of round brackets.  To do this, click on the brackets in the example citation and in the list of options below, change the 'prefix' and 'suffix' fields.  The style editor has many other options for customizing and browsing styles.  See [the CSL editor guide](User-guide-for-the-CSL-Editor) for more information.
+The next thing we'll do is to make a simple change to the style.  To start making changes, just click on the relevant part of the example citation or bibliography entry.  The editor will then jump to that part of the style and show the options available for it.
+
+As an example, we'll change citations to use square brackets instead of round brackets.  To do this, click on the brackets in the example citation and in the list of options below, change the 'prefix' and 'suffix' fields from '(' and ')' to '[' and ']' respectively.  The style editor has many other options for customizing and browsing styles.  See [the CSL editor guide](User-guide-for-the-CSL-Editor) for more information.
 
 ![Customizing the citation style](img/user-guide-mendeley/editor-6-edit-style.png)
 

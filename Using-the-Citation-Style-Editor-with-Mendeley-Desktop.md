@@ -2,7 +2,7 @@ Mendeley Desktop comes with a large repository of styles provided by the [citati
 
 This tutorial explains how to use the style editor with Mendeley Desktop in order to customize the look of citations and bibliography entries created with Mendeley's citation tools.
 
-*The style editor is integrated with Mendeley Desktop 1.7 and later. This version is currently available as a preview, which you can [download here](http://www.mendeley.com/download-mendeley-desktop/preview/).*
+*The style editor is integrated with Mendeley Desktop 1.7 and later.*
 
 ## Customizing Citation Styles
 

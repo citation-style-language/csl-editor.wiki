@@ -225,7 +225,7 @@ Note the cslId values in the above, these are often used to refer to a specific 
 
 ### Reading
 
-Use `CSLEDIT_data.get()` to get an XML string, the usual representation of CSL:
+Use `CSLEDIT_data.getCslCode()` to get an XML string, the usual representation of CSL:
 
 ```javascript
 require(['src/dataInstance'], function (CSLEDIT_data) {

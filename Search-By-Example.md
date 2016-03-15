@@ -7,7 +7,7 @@ A basic example of it's use is the [bare-bones example Search by Example page](h
 See the relevant files in the reference implementation for a more complete example:
 
 - [searchByExample/index.html](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/searchByExample/index.html)
-- [src/searchByExamplePage.js](https://github.com/citation-style-editor/csl-editor-demo-site/blob/master/src/searchByExamplePage.js)
+- [src/searchByExamplePage.js](https://github.com/citation-style-language/csl-editor/blob/master/src/SearchByExample.js)
 
 ## Full configuration options example
 

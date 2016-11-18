@@ -73,3 +73,9 @@ This does the following:
 
 All output goes into the `generated/` directory, which is checked in to the repository for convenience.
 
+### Common Issues with `configure.sh`
+* The configuration script runs successfully with up-to-date packages and `node.js` v6.9.1 (installed via nvm) on Ubuntu 16.10
+* Issue "The 'gyp==0.1' distribution was not found and is required by the application" is typically due to python library intefering with the gyp command. See e.g. [here](https://stackoverflow.com/questions/40025591/the-gyp-0-1-distribution-was-not-found).
+* Issue "Citeproc initialisation exception: TypeError: child.getAttribute is not a function" signals an issue with the DOM parser used in `citeproc.js`. It should not occur with the most recent version
+* Issue “FATAL ERROR: JS Allocation failed - process out of memory” is due to node.js running out of memory. The configure script currently assigns 5GB(!) of memory to node when generating the citation styles, which seems to work. Eventually, a more memory-concious process should be used.
+

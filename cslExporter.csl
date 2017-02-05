@@ -364,81 +364,81 @@
           <text prefix="&quot;" suffix="&quot;" variable="volume"/>
         </group>
         <group>
-          <text prefix=" &quot;" value="author&quot;: "/>
-          <names variable="author">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="author" suffix="&quot;: "/>
+          <names variable="author" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="collection-editor&quot;: "/>
-          <names variable="collection-editor">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="collection-editor" suffix="&quot;: "/>
+          <names variable="collection-editor" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="composer&quot;: "/>
-          <names variable="composer">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="composer" suffix="&quot;: "/>
+          <names variable="composer" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="container-author&quot;: "/>
-          <names variable="container-author">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="container-author" suffix="&quot;: "/>
+          <names variable="container-author" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="director&quot;: "/>
-          <names variable="director">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="director" suffix="&quot;: "/>
+          <names variable="director" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="editor&quot;: "/>
-          <names variable="editor">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="editor" suffix="&quot;: "/>
+          <names variable="editor" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="editorial-director&quot;: "/>
-          <names variable="editorial-director">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="editorial-director" suffix="&quot;: "/>
+          <names variable="editorial-director" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="illustrator&quot;: "/>
-          <names variable="illustrator">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="illustrator" suffix="&quot;: "/>
+          <names variable="illustrator" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="interviewer&quot;: "/>
-          <names variable="interviewer">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="interviewer" suffix="&quot;: "/>
+          <names variable="interviewer" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="original-author&quot;: "/>
-          <names variable="original-author">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="original-author" suffix="&quot;: "/>
+          <names variable="original-author" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="recipient&quot;: "/>
-          <names variable="recipient">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="recipient" suffix="&quot;: "/>
+          <names variable="recipient" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="reviewed-author&quot;: "/>
-          <names variable="reviewed-author">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="reviewed-author" suffix="&quot;: "/>
+          <names variable="reviewed-author" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="translator&quot;: "/>
-          <names variable="translator">
-            <name delimiter="&quot;}, {&quot;family&quot;: &quot;" prefix="[{&quot;family&quot;: &quot;" suffix="&quot;}]" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
+          <text prefix=" &quot;" value="translator" suffix="&quot;: "/>
+          <names variable="translator" prefix="[" suffix="]">
+            <name delimiter=", " prefix="{&quot;family&quot;: &quot;" suffix="&quot;}" name-as-sort-order="all" sort-separator="&quot;, &quot;given&quot;: &quot;"/>
           </names>
         </group>
         <group>

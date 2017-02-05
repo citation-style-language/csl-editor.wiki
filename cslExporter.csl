@@ -442,38 +442,6 @@
           </names>
         </group>
         <group>
-          <text prefix=" &quot;" value="chapter-number&quot;: "/>
-          <number prefix="&quot;" suffix="&quot;" variable="chapter-number"/>
-        </group>
-        <group>
-          <text prefix=" &quot;" value="collection-number&quot;: "/>
-          <number prefix="&quot;" suffix="&quot;" variable="collection-number"/>
-        </group>
-        <group>
-          <text prefix=" &quot;" value="edition&quot;: "/>
-          <number prefix="&quot;" suffix="&quot;" variable="edition"/>
-        </group>
-        <group>
-          <text prefix=" &quot;" value="issue&quot;: "/>
-          <number prefix="&quot;" suffix="&quot;" variable="issue"/>
-        </group>
-        <group>
-          <text prefix=" &quot;" value="number&quot;: "/>
-          <number prefix="&quot;" suffix="&quot;" variable="number"/>
-        </group>
-        <group>
-          <text prefix=" &quot;" value="number-of-pages&quot;: "/>
-          <number prefix="&quot;" suffix="&quot;" variable="number-of-pages"/>
-        </group>
-        <group>
-          <text prefix=" &quot;" value="number-of-volumes&quot;: "/>
-          <number prefix="&quot;" suffix="&quot;" variable="number-of-volumes"/>
-        </group>
-        <group>
-          <text prefix=" &quot;" value="volume&quot;: "/>
-          <number prefix="&quot;" suffix="&quot;" variable="volume"/>
-        </group>
-        <group>
           <text prefix=" &quot;" value="accessed&quot;: "/>
           <date prefix="{ &quot;raw&quot; : &quot;" suffix="&quot; }" variable="accessed" form="text"/>
         </group>

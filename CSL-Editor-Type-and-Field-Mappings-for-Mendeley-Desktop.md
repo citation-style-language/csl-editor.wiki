@@ -1,2 +1,2 @@
 The most updated CSL Editor Type and Field Mappings can be found at:
-http://support.mendeley.com/customer/portal/articles/364144-csl-type-mapping
+https://service.elsevier.com/app/answers/detail/a_id/22175/supporthub/mendeley/
